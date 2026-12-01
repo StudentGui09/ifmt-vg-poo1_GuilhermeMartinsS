@@ -71,7 +71,9 @@ Toda semana pode entrar uma prática nova em [`atividades`](atividades), **no me
 | 03/11 | [`2026-11-03_Aula02_Leitores`](atividades/2026-11-03_Aula02_Leitores) | Leitores, acervo e `ArrayList` | 8, 9 |
 | 10/11 | [`2026-11-10_Aula03_Matricula`](atividades/2026-11-10_Aula03_Matricula) | Matrícula, `toString`, `equals` e pacotes `modelo`/`regras` | 6, 7, 10 |
 | 17/11 | [`2026-11-17_Aula04_Emprestimos`](atividades/2026-11-17_Aula04_Emprestimos) | Empréstimos na `Biblioteca`, menu (`tela`) e testes (`testes`) | 9, 12, 13 |
-| … | *próximas práticas* | *entram aqui ao longo do semestre* | |
+| 01/12 | [`2026-12-01_Aula05_Arquivos`](atividades/2026-12-01_Aula05_Arquivos) | O mapa do projeto; remover, buscar e histórico; gravar e ler em CSV (`dados`) | 11, 12, 14 |
+| 08/12 | [`2026-12-08_Aula06_Janela`](atividades/2026-12-08_Aula06_Janela) | A janela em Swing: abas Acervo e Leitores | 15, 16 |
+| 15/12 | [`2026-12-15_Aula07_Sistema`](atividades/2026-12-15_Aula07_Sistema) | O sistema completo: aba Empréstimos, carregar e salvar. **Entrega final** | 17, 18 |
 
 **O que vem em cada prática**
 
@@ -82,7 +84,7 @@ atividades/AAAA-MM-DD_AulaNN_Tema/
 └── src/
     ├── Aplicacao.java   ← main de teste pronto: NÃO altere
     └── ...java          ← os arquivos com TODO que você completa
-                           (a partir de 10/11, nos pacotes modelo/ e regras/)
+                           (a partir de 10/11, nos pacotes modelo/, regras/, dados/ e tela/)
 ```
 
 **Como fazer:** leia o `LEIAME.md`, complete os `TODO`, rode `Aplicacao.java` e confira se a saída bate com os comentários `// Esperado:` do `main`.
@@ -104,6 +106,9 @@ O NetBeans abre a pasta que contém `nbproject`, a que aparece com a xícara ☕
 | `atividades/2026-11-03_Aula02_Leitores` | Aula02_Leitores | `Aplicacao` |
 | `atividades/2026-11-10_Aula03_Matricula` | Aula03_Matricula | `Aplicacao` |
 | `atividades/2026-11-17_Aula04_Emprestimos` | Aula04_Emprestimos | `Aplicacao` |
+| `atividades/2026-12-01_Aula05_Arquivos` | Aula05_Arquivos | `Aplicacao` |
+| `atividades/2026-12-08_Aula06_Janela` | Aula06_Janela | `Aplicacao` (o robô usa a janela; para usar você: `tela.Principal`) |
+| `atividades/2026-12-15_Aula07_Sistema` | Aula07_Sistema | `Aplicacao` (para usar você: `tela.Principal`) |
 
 > ⚠️ **`F6` não é `Shift+F6`.** O `F6` (botão verde) roda sempre a classe da tabela, qualquer que seja o arquivo aberto. Para rodar **o arquivo que você está vendo**, use botão direito > **Run File** (`Shift+F6`). No Output, tem que aparecer `run-single`.
 
