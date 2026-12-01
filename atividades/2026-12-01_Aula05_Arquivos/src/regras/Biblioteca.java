@@ -47,10 +47,14 @@ public class Biblioteca {
     public void removerItem(ItemBiblioteca item) {
         // TODO 1: se o item NÃO estiver disponível, lançar
         //         RegraException("Não dá para remover um item emprestado").
+        if (!item.isDisponivel()) {
+                throw new RegraException("Nao da para remover um item emprestado");
+        }
         // TODO 2: senão, remover o item do acervo.
+        acervo.remove(item);
     }
 
-    public ItemBiblioteca buscarPorTitulo(String titulo) {
+   public ItemBiblioteca buscarPorTitulo(String titulo) {
         for (ItemBiblioteca item : acervo) {
             if (item.getTitulo().equalsIgnoreCase(titulo.trim())) {
                 return item;
@@ -65,6 +69,11 @@ public class Biblioteca {
         String procurado = trecho.trim().toLowerCase();
         // TODO 3: percorrer o acervo e guardar em "achados" os itens cujo título,
         //         em minúsculas (toLowerCase), contém (contains) o procurado.
+        for (ItemBiblioteca it : acervo) {
+        if (it.getTitulo().trim().toLowerCase().contains(trecho)) {
+            achados.add(it);
+            }
+        }
         return achados;
     }
 
@@ -163,7 +172,7 @@ public class Biblioteca {
     /** Todos os empréstimos, em aberto ou já devolvidos. */
     public ArrayList<Emprestimo> getHistorico() {
         // TODO 4: devolver uma CÓPIA da lista "emprestimos" (do mesmo jeito que o getAcervo).
-        return new ArrayList<>();
+        return new ArrayList<>(emprestimos);
     }
 
     public String relatorio() {

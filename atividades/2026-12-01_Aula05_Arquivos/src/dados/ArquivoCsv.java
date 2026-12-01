@@ -36,12 +36,20 @@ public class ArquivoCsv {
         for (ItemBiblioteca item : b.getAcervo()) {
             // TODO 5: se o item for um Livro (instanceof), guardar em "acervo" a linha
             //         LIVRO;titulo;autor;ano. Se for uma Revista: REVISTA;titulo;edicao.
+            if (item instanceof Livro) {
+                Livro l = (Livro)item;
+                acervo.add("LIVRO;"+l.getTitulo()+";"+l.getAutor()+";"+Integer.toString(l.getAno()));
+            } else {
+             Revista r =(Revista)item;
+             acervo.add("REVISTA;"+r.getTitulo()+";"+r.getEdicao());
+            }
         }
         Files.write(pasta.resolve("acervo.csv"), acervo);
 
         ArrayList<String> leitores = new ArrayList<>();
         for (Leitor l : b.getLeitores()) {
             // TODO 6: guardar em "leitores" a linha matricula;nome
+            leitores.add(l.getNome()+";"+l.getMatricula());
         }
         Files.write(pasta.resolve("leitores.csv"), leitores);
 
