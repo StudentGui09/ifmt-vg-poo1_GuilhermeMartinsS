@@ -127,6 +127,13 @@ public class TesteBiblioteca {
         // TODO 11: tentar remover o dom dentro de um try. Se passar, verificar(false, ...);
         //          no catch (RegraException e), verificar(true, ...). Use a descrição
         //          "item emprestado não é removido". Depois, confira que ele continua no acervo.
+        try {
+            b.removerItem(dom);
+            Verificador.verificar(false, "item emprestado não é removido");
+        } catch (RegraException e) {
+            Verificador.verificar(true, "item emprestado não é removido");
+        }
+        Verificador.verificar(b.buscarPorTitulo("Dom Casmurro")!= null, "o item recusado continua no acervo");
     }
 
     private static void testeHistorico() {
@@ -144,7 +151,7 @@ public class TesteBiblioteca {
         Biblioteca lida = new ArquivoCsv(pasta).carregar("Teste");
         Verificador.verificar(lida.getAcervo().isEmpty(), "primeira vez, sem arquivos: começa vazia");
     }
-
+    //**Teste para ver se isso aparece como descrição no método
     private static void testeGravarELer() throws IOException {
         Biblioteca b = novaBiblioteca();
         Leitor ana = b.cadastrarLeitor("Ana");
@@ -155,5 +162,9 @@ public class TesteBiblioteca {
         // TODO 12: ler de volta (arquivo.carregar("Teste")) e verificar duas coisas:
         //          o relatório da lida é igual ao de b (equals): "ler de volta mantém o relatório";
         //          o Dom Casmurro da lida NÃO está disponível: "o item continua emprestado depois de ler".
+        Biblioteca lida = arquivo.carregar("Teste");
+        Verificador.verificar(lida.relatorio().equals(b.relatorio()), "ler de volta mantem o relatorio");
+        Verificador.verificar(!lida.buscarPorTitulo("Dom Casmurro").isDisponivel(), "o item continua emprestado depois de ler");
+        
     }
 }

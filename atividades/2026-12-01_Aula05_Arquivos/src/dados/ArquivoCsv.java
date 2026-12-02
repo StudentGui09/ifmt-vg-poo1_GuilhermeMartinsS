@@ -49,13 +49,16 @@ public class ArquivoCsv {
         ArrayList<String> leitores = new ArrayList<>();
         for (Leitor l : b.getLeitores()) {
             // TODO 6: guardar em "leitores" a linha matricula;nome
-            leitores.add(l.getNome()+";"+l.getMatricula());
+            leitores.add(l.getMatricula()+";"+l.getNome());
         }
         Files.write(pasta.resolve("leitores.csv"), leitores);
 
         ArrayList<String> emprestimos = new ArrayList<>();
         // TODO 7: percorrer só os empréstimos EM ABERTO (b.emprestimosAtivos()) e guardar
         //         em "emprestimos" a linha matricula;titulo;data
+        for (Emprestimo emp: b.emprestimosAtivos()) {
+            emprestimos.add(emp.getLeitor().getMatricula()+";"+emp.getItem().getTitulo()+";"+emp.getData());
+            }
         Files.write(pasta.resolve("emprestimos.csv"), emprestimos);
     }
 
@@ -69,16 +72,27 @@ public class ArquivoCsv {
             String[] p = linha.split(";");
             // TODO 8: p[0] diz o tipo. LIVRO: new Livro(p[1], p[2], ano). REVISTA: new Revista(p[1], edicao).
             //         Os números chegam como texto: use Integer.parseInt. Depois, b.adicionarItem(...).
+            if (p[0].equals("LIVRO")) {
+               int ano = Integer.parseInt(p[3]);
+               Livro l = new Livro(p[1],p[2],ano );
+               b.adicionarItem(l);
+            } else {
+                int edicao = Integer.parseInt(p[2]);
+                Revista r = new Revista(p[1],edicao);
+                b.adicionarItem(r);
+                }
         }
         for (String linha : ler("leitores.csv")) {
             String[] p = linha.split(";");
             // TODO 9: o leitor volta com a MESMA matrícula: new Leitor(matricula, nome)
             //         e b.adicionarLeitor(...).
+            b.adicionarLeitor(new Leitor(Integer.parseInt(p[0]),p[1]));
         }
         for (String linha : ler("emprestimos.csv")) {
             String[] p = linha.split(";");
             // TODO 10: achar o leitor (buscarLeitor) e o item (buscarPorTitulo) e pedir
             //          b.emprestar(leitor, item, LocalDate.parse(p[2])). Nada de new Emprestimo aqui!
+            b.emprestar(b.buscarLeitor(Integer.parseInt(p[0])), b.buscarPorTitulo(p[1]), LocalDate.parse(p[2]));
         }
         return b;
     }

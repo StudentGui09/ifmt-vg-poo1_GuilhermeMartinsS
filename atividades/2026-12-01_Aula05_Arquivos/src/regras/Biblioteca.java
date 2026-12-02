@@ -70,7 +70,7 @@ public class Biblioteca {
         // TODO 3: percorrer o acervo e guardar em "achados" os itens cujo título,
         //         em minúsculas (toLowerCase), contém (contains) o procurado.
         for (ItemBiblioteca it : acervo) {
-        if (it.getTitulo().trim().toLowerCase().contains(trecho)) {
+        if (it.getTitulo().trim().toLowerCase().contains(procurado)) {
             achados.add(it);
             }
         }
